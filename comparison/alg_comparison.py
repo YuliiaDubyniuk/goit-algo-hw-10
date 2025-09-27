@@ -56,6 +56,15 @@ def time_algorithm(func, change_sum: int, num: int = 10):
 if __name__ == "__main__":
     user_input = input("Enter change amount: ")
     while True:
+        try:
+            change = int(user_input.strip())
+            if change > 0:
+                break
+            else:
+                user_input = input("Please enter a positive integer: ")
+        except ValueError:
+            user_input = input("Please enter a valid integer: ")
+
         if user_input.strip().isdigit() and int(user_input) > 0:
             change = int(user_input)
             break
